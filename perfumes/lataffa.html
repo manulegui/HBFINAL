@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lataffa | Perfumes</title>
+
+  <!-- Tipografía moderna y serena -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      /* Paleta azul sobria (igual al catálogo) */
+      --brand:#0f1d3a;          /* azul profundo principal */
+      --brand-2:#1f3a77;        /* azul acento */
+      --brand-3:#2a4f9b;        /* hover/intermedio */
+      --bg:#f6f8fc;             /* fondo claro azulado */
+      --ink:#0f141c;            /* texto principal */
+      --muted:#5b6572;          /* texto secundario */
+      --line:#e6e9ef;           /* bordes sutiles */
+      --card:#ffffff;           /* tarjeta */
+      --badge:#f1f3f7;          /* badge de precio */
+    }
+
+    html,body{
+      color:var(--ink);
+      background:var(--bg);
+      font-family:"Manrope", system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      letter-spacing:.1px;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Navbar en azul */
+    .navbar{
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      backdrop-filter: blur(6px);
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .navbar.scrolled{
+      background: linear-gradient(90deg, #0c1831, #1a3368);
+      box-shadow: 0 6px 18px rgba(15,21,40,.18);
+    }
+    .navbar .navbar-brand{ color:#fff !important; font-weight:800; letter-spacing:.1px; }
+    .navbar .nav-link{ color:#eaf0ff !important; font-weight:600; letter-spacing:.2px; opacity:.95; }
+    .navbar .nav-link:hover{ opacity:1; }
+
+    /* Encabezado marca */
+    .brand-avatar{
+      width:56px; height:56px; object-fit:cover; border-radius:12px;
+      box-shadow:0 4px 14px rgba(0,0,0,.08);
+    }
+    .crumb a{ color:#9aa5b8; text-decoration:none; }
+    .crumb a:hover{ text-decoration:underline; }
+
+    /* Segmented control (tabs Hombre/Mujer) */
+    .segmented{ display:inline-flex; gap:0; border:1px solid #cfd6e6; border-radius:12px; padding:4px; background:#fff; }
+    .segmented .seg-btn{
+      border:0; background:transparent; color:#2b3650;
+      padding:.5rem .9rem; border-radius:8px; font-weight:700;
+      transition: background .15s ease, color .15s ease, transform .05s ease;
+    }
+    .segmented .seg-btn[aria-selected="true"]{ background:var(--brand); color:#fff; }
+    .segmented .seg-btn:active{ transform:scale(.98); }
+
+    /* Tarjeta de perfume */
+    .perfume-item{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:14px;
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      transition: box-shadow .2s ease, transform .12s ease, background .2s ease, border-color .2s ease;
+    }
+    .perfume-item:hover{
+      background:#fff; border-color:#d9deeb;
+      box-shadow:0 6px 18px rgba(20,30,60,.10);
+      transform: translateY(-1px);
+    }
+    .perfume-name{ font-weight:700; letter-spacing:.1px; }
+    .perfume-price{
+      background:var(--badge);
+      border:1px solid #e1e4ec;
+      padding:.28rem .6rem;
+      border-radius:999px;
+      font-weight:800;
+      font-feature-settings:"tnum" 1, "lnum" 1;
+      color:#1b2740;
+    }
+
+    .grid-col{ margin-bottom:.8rem; }
+    @media (min-width:768px){ .grid-col{ margin-bottom:1rem; } }
+
+    /* Ocultar pills Bootstrap si quedara algo */
+    .nav-pills{ display:none !important; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">HB</a>
+      <span class="navbar-text crumb ms-2">/ <a href="../index.html#categorias">Catálogo</a> / Lataffa</span>
+     
+      </button>
+   
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Header de la marca -->
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <img src="../img/lataffa.jpeg" alt="Lataffa" class="brand-avatar">
+      <div>
+        <h1 class="h4 m-0" style="font-weight:800;">Lataffa</h1>
+        <div class="text-muted small">Listado por género</div>
+      </div>
+    </div>
+
+    <!-- Segmented control -->
+    <div class="mb-3">
+      <div class="segmented">
+        <button class="seg-btn" id="btn-h" aria-selected="true" aria-controls="pane-h">Hombre</button>
+        <button class="seg-btn" id="btn-m" aria-selected="false" aria-controls="pane-m">Mujer</button>
+      </div>
+    </div>
+
+    <!-- Paneles -->
+    <div id="pane-h" class="row" role="tabpanel" aria-labelledby="btn-h"></div>
+    <div id="pane-m" class="row d-none" role="tabpanel" aria-labelledby="btn-m"></div>
+  </main>
+
+  <footer class="container py-4 small text-muted">
+    © HB Importaciones — Lataffa
+  </footer>
+
+  <script>
+    // Datos (ya con Khamrah en H)
+    const productosLataffa = [
+      // HOMBRE
+      { nombre: "Khamrah", precio: 60000, genero: "H" },
+      { nombre: "Khamrah Qahwa", precio: 60000, genero: "H" },
+      { nombre: "His Confession", precio: 55000, genero: "H" },
+      { nombre: "Asad Bourbon (marrón)", precio: 60000, genero: "H" },
+      { nombre: "Asad Zanzíbar", precio: 45000, genero: "H" },
+      { nombre: "Asad", precio: 45000, genero: "H" },
+      { nombre: "Bade al Oud Sublime", precio: 46500, genero: "H" },
+      { nombre: "Bade al Oud Amesthyst", precio: 50000, genero: "H" },
+      { nombre: "Bade al Oud Honor and Glory", precio: 50000, genero: "H" },
+      { nombre: "Bade al Oud Noble Blush", precio: 45000, genero: "H" },
+      { nombre: "Bade al Oud Oud for Glory", precio: 55000, genero: "H" },
+      { nombre: "The Kingdom", precio: 60000, genero: "H" },
+
+      // MUJER
+      { nombre: "Mayar", precio: 50000, genero: "M" },
+      { nombre: "Her Confession", precio: 55000, genero: "M" },
+      { nombre: "Yara Tous", precio: 45000, genero: "M" },
+      { nombre: "Yara Moi", precio: 45000, genero: "M" },
+      { nombre: "Yara Candy", precio: 45000, genero: "M" },
+      { nombre: "Yara Rosa", precio: 45000, genero: "M" },
+      { nombre: "The Kingdom Femme", precio: 50000, genero: "M" },
+    ];
+
+    const paneH = document.getElementById('pane-h');
+    const paneM = document.getElementById('pane-m');
+    const btnH  = document.getElementById('btn-h');
+    const btnM  = document.getElementById('btn-m');
+
+    const itemHTML = (p) => `
+      <div class="col-12 col-md-6 grid-col">
+        <div class="perfume-item">
+          <span class="perfume-name">${p.nombre}</span>
+          <span class="perfume-price">$${p.precio.toLocaleString("es-AR")}</span>
+        </div>
+      </div>
+    `;
+
+    function render(list){
+      paneH.innerHTML = list.filter(p=>String(p.genero).trim().toUpperCase()==="H").map(itemHTML).join('');
+      paneM.innerHTML = list.filter(p=>String(p.genero).trim().toUpperCase()==="M").map(itemHTML).join('');
+    }
+    render(productosLataffa);
+
+    // Toggle de paneles
+    function showH(){
+      btnH.setAttribute('aria-selected','true');
+      btnM.setAttribute('aria-selected','false');
+      paneH.classList.remove('d-none');
+      paneM.classList.add('d-none');
+    }
+    function showM(){
+      btnH.setAttribute('aria-selected','false');
+      btnM.setAttribute('aria-selected','true');
+      paneM.classList.remove('d-none');
+      paneH.classList.add('d-none');
+    }
+    btnH.addEventListener('click', showH);
+    btnM.addEventListener('click', showM);
+
+    // Navbar sólida al scrollear (coherente con catálogo)
+    const nav = document.querySelector('.navbar');
+    const onScroll = () => {
+      if (window.scrollY > 12) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
